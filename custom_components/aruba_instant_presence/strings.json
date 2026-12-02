@@ -1,0 +1,72 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Aruba Instant",
+        "description": "Use the REST API on your standalone or conductor AP. To try a View Only account, select Web interface. Setup checks the AP can return its client list.",
+        "data": {
+          "connection_mode": "Connection method",
+          "host": "Access point address",
+          "port": "HTTPS port",
+          "username": "Username",
+          "password": "Password",
+          "certificate_fingerprint": "SHA-256 certificate fingerprint",
+          "poll_interval": "Poll interval in seconds"
+        },
+        "data_description": {
+          "host": "Enter the AP's IPv4 address for REST. The web interface also accepts a hostname or IPv6 address.",
+          "certificate_fingerprint": "Enter the fingerprint for a self-signed AP certificate. Leave blank to use normal HTTPS certificate verification."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Aruba Instant",
+        "description": "The updated connection is tested before saving. Leave the password blank to keep it when the address and port stay the same.",
+        "data": {
+          "connection_mode": "Connection method",
+          "host": "Access point address",
+          "port": "HTTPS port",
+          "username": "Username",
+          "password": "Password",
+          "certificate_fingerprint": "SHA-256 certificate fingerprint",
+          "poll_interval": "Poll interval in seconds"
+        },
+        "data_description": {
+          "host": "Enter the AP's IPv4 address for REST. The web interface also accepts a hostname or IPv6 address.",
+          "certificate_fingerprint": "Enter the fingerprint for a self-signed AP certificate. Leave blank to use normal HTTPS certificate verification."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update Aruba Instant credentials",
+        "description": "Enter the credentials Home Assistant should use to read the AP's client list.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a hostname or IP address without a scheme, port or path.",
+      "rest_ipv4": "Enter the IPv4 address of the standalone or conductor access point for REST.",
+      "invalid_fingerprint": "Enter a SHA-256 certificate fingerprint of 64 hexadecimal digits. Colons and spaces are allowed.",
+      "certificate_error": "Home Assistant could not verify the AP certificate. Check the SHA-256 fingerprint or the trusted certificate.",
+      "invalid_auth": "The login was rejected. Check the username and password. REST may require an administrator account.",
+      "access_denied": "The AP signed in but denied access to the client list. Check the account's permissions.",
+      "rest_unavailable": "The Instant REST API is unavailable. Enable it on your standalone or conductor AP and check the address.",
+      "invalid_response": "The AP did not return a readable Aruba Instant client list. Check its mode and firmware version.",
+      "cannot_connect": "Home Assistant could not reach Aruba Instant over HTTPS. Check the address and port."
+    },
+    "abort": {
+      "already_configured": "This Aruba Instant address and port are already configured.",
+      "reauth_successful": "Aruba Instant credentials updated.",
+      "reconfigure_successful": "Aruba Instant connection updated."
+    }
+  },
+  "selector": {
+    "connection_mode": {
+      "options": {
+        "rest": "REST API (recommended)",
+        "web_ui": "Web interface (for View Only accounts)"
+      }
+    }
+  }
+}

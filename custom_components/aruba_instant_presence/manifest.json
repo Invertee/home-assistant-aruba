@@ -1,0 +1,12 @@
+{
+  "domain": "aruba_instant_presence",
+  "name": "Aruba Instant Presence",
+  "codeowners": ["@Invertee"],
+  "config_flow": true,
+  "documentation": "https://github.com/Invertee/home-assistant-aruba",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Invertee/home-assistant-aruba/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
